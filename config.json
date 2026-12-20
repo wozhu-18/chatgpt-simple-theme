@@ -1,0 +1,12 @@
+{
+  "wallpaper": "assets/white-dragon-wallpaper.jpg",
+  "chibi_pet": "assets/chibi-dragon.png",
+  "chibi_think": "assets/chibi-dragon-think.png",
+  "chibi_width_px": 72,
+  "default_chibi_ratio": 0.335,
+  "light_wallpaper_opacity": 0.32,
+  "dark_wallpaper_opacity": 0.34,
+  "sidebar_opacity": 0.72,
+  "composer_opacity": 0.88,
+  "blur_px": 12
+}

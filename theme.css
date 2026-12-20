@@ -1,0 +1,174 @@
+/* White Dragon Girl Dreamy Chat Theme + Interactive Perched Chibi Mascot */
+:root {
+  --wd-accent: #7a7ef5;
+  --wd-border: rgba(138, 142, 255, 0.34);
+}
+
+/* Soft dreamy full-window dragon girl overlay that blends cleanly onto any white/dark chat canvas */
+#wd-dragon-wallpaper {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9998 !important;
+  pointer-events: none !important;
+  background-image: var(--wd-wallpaper-url) !important;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  opacity: var(--wd-light-opacity, 0.32) !important;
+  mix-blend-mode: multiply !important;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0.65) 52%, rgba(0,0,0,1) 100%) !important;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0.65) 52%, rgba(0,0,0,1) 100%) !important;
+  transform: translateZ(0);
+}
+
+html.dark #wd-dragon-wallpaper,
+[data-theme="dark"] #wd-dragon-wallpaper,
+:root[style*="color-scheme: dark"] #wd-dragon-wallpaper,
+body.dark #wd-dragon-wallpaper {
+  mix-blend-mode: screen !important;
+  opacity: var(--wd-dark-opacity, 0.34) !important;
+}
+
+/* Interactive Chibi Wrapper perched on top of the chat input bar */
+#wd-chibi-wrap {
+  position: fixed !important;
+  z-index: 9999 !important;
+  width: var(--wd-chibi-width, 72px) !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  cursor: grab !important;
+  transform: translate(-50%, -100%) translateY(6px);
+  transition: left 0.14s ease-out, top 0.14s ease-out, opacity 0.2s ease !important;
+  touch-action: none !important;
+}
+
+#wd-chibi-wrap.wd-dragging {
+  cursor: grabbing !important;
+  transition: opacity 0.2s ease !important;
+}
+
+#wd-chibi-img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  transform-origin: 50% 90% !important;
+  filter: drop-shadow(0 4px 10px rgba(72, 76, 152, 0.24)) !important;
+  animation: wd-idle-bob 3.4s ease-in-out infinite !important;
+}
+
+/* Hover gentle lift */
+#wd-chibi-wrap:hover #wd-chibi-img {
+  filter: drop-shadow(0 6px 14px rgba(122, 126, 245, 0.38)) !important;
+}
+
+/* Thinking state: gentle ponder tilt + glowing lavender aura */
+#wd-chibi-wrap.wd-thinking #wd-chibi-img {
+  animation: wd-think-sway 2.2s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 12px rgba(138, 142, 255, 0.55)) !important;
+}
+
+/* Click bounce reaction */
+#wd-chibi-wrap.wd-clicked #wd-chibi-img {
+  animation: wd-click-hop 0.52s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+}
+
+/* Mini speech bubble on click */
+#wd-chibi-bubble {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: calc(100% + 6px) !important;
+  transform: translateX(-50%) translateY(4px) scale(0.92);
+  opacity: 0;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  color: #2c2f5c !important;
+  background: rgba(248, 249, 255, 0.94) !important;
+  border: 1px solid rgba(138, 142, 255, 0.45) !important;
+  box-shadow: 0 6px 18px rgba(48, 52, 118, 0.16) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+}
+
+html.dark #wd-chibi-bubble,
+[data-theme="dark"] #wd-chibi-bubble {
+  color: #eef0ff !important;
+  background: rgba(24, 29, 64, 0.92) !important;
+  border-color: rgba(160, 164, 255, 0.48) !important;
+}
+
+#wd-chibi-bubble.wd-show {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) scale(1) !important;
+}
+
+/* Thinking glowing indicator badge beside dragon horn */
+#wd-think-badge {
+  position: absolute !important;
+  top: -4px !important;
+  right: -12px !important;
+  padding: 2px 6px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #5b5fe0 !important;
+  background: rgba(245, 246, 255, 0.95) !important;
+  border: 1px solid rgba(138, 142, 255, 0.55) !important;
+  box-shadow: 0 3px 10px rgba(108, 112, 240, 0.28) !important;
+  pointer-events: none !important;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+#wd-chibi-wrap.wd-thinking #wd-think-badge {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  animation: wd-think-pulse 1.5s ease-in-out infinite !important;
+}
+
+/* Floating click sparkle particle */
+.wd-sparkle {
+  position: absolute !important;
+  pointer-events: none !important;
+  font-size: 13px !important;
+  left: 50%;
+  top: 12%;
+  animation: wd-sparkle-float 0.85s ease-out forwards !important;
+}
+
+@keyframes wd-idle-bob {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-2.5px) scale(1.01, 0.99); }
+}
+
+@keyframes wd-think-sway {
+  0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+  50% { transform: translateY(-3px) rotate(2.5deg); }
+}
+
+@keyframes wd-click-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  22% { transform: translateY(2px) scale(1.10, 0.88); }
+  55% { transform: translateY(-10px) scale(0.95, 1.07); }
+  80% { transform: translateY(1px) scale(1.03, 0.97); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes wd-think-pulse {
+  0%, 100% { opacity: 0.78; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes wd-sparkle-float {
+  0% { opacity: 1; transform: translate(var(--sx, 0px), 0px) scale(0.7); }
+  100% { opacity: 0; transform: translate(var(--sx, 0px), -34px) scale(1.15); }
+}
